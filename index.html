@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -14,20 +13,15 @@
     --white: #f5f5f5;
     --muted: #a6a6a6;
 }
-
 * { box-sizing: border-box; }
-
 html { scroll-behavior: smooth; }
-
 body {
     margin: 0;
     background: var(--black);
     color: var(--white);
     font-family: Arial, Helvetica, sans-serif;
 }
-
 a { color: inherit; text-decoration: none; }
-
 header {
     position: absolute;
     top: 0;
@@ -39,15 +33,12 @@ header {
     align-items: center;
     z-index: 2;
 }
-
 .logo {
     font-size: 25px;
     font-weight: 900;
     letter-spacing: 3px;
 }
-
 .logo span { color: var(--gold); }
-
 nav {
     display: flex;
     gap: 30px;
@@ -55,9 +46,7 @@ nav {
     letter-spacing: 1.5px;
     text-transform: uppercase;
 }
-
 nav a:hover { color: var(--gold); }
-
 .hero {
     min-height: 680px;
     height: 90vh;
@@ -68,9 +57,7 @@ nav a:hover { color: var(--gold); }
         linear-gradient(90deg, rgba(0,0,0,.9), rgba(0,0,0,.35)),
         url("images/004A0561%20(2026-11-17T00_42_02.413).jpg") center/cover;
 }
-
 .hero-content { max-width: 720px; }
-
 .eyebrow {
     color: var(--gold);
     font-size: 12px;
@@ -78,7 +65,6 @@ nav a:hover { color: var(--gold); }
     text-transform: uppercase;
     font-weight: bold;
 }
-
 h1 {
     font-size: clamp(48px, 8vw, 92px);
     line-height: .98;
@@ -86,16 +72,13 @@ h1 {
     text-transform: uppercase;
     letter-spacing: -3px;
 }
-
 h1 span { color: var(--gold); }
-
 .hero p {
     color: #d0d0d0;
     font-size: 17px;
     line-height: 1.8;
     max-width: 550px;
 }
-
 .gold-button {
     display: inline-block;
     margin-top: 25px;
@@ -107,147 +90,117 @@ h1 span { color: var(--gold); }
     letter-spacing: 2px;
     text-transform: uppercase;
 }
-
 section { padding: 100px 8%; }
-
-.section-heading {
-    margin-bottom: 45px;
-}
-
+.section-heading { margin-bottom: 45px; }
 .section-heading h2 {
     font-size: clamp(32px, 5vw, 48px);
     text-transform: uppercase;
     margin: 12px 0;
     letter-spacing: -1px;
 }
-
 .section-heading p {
     color: var(--muted);
     line-height: 1.7;
 }
-
-.portfolio { background: #101010; }
-
-.category-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px;
+.portfolio-section {
+    background: #101010;
+    color: #fff;
+    padding: 90px 7%;
 }
-
-details {
-    background: #181818;
-    border: 1px solid #303030;
-    transition: border-color .2s;
+.portfolio-section .section-heading {
+    max-width: 750px;
+    margin: 0 auto 45px;
+    text-align: center;
 }
-
-details:hover { border-color: var(--gold); }
-
-summary {
-    list-style: none;
+.portfolio-section .section-heading h2 {
+    font-size: clamp(36px, 6vw, 62px);
+    margin: 12px 0;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+.portfolio-section .section-heading h2 span { color: var(--gold); }
+.section-intro { color: #aaa; line-height: 1.7; }
+.gallery-categories {
+    max-width: 950px;
+    margin: auto;
+}
+.gallery-category { border-top: 1px solid #333; }
+.gallery-category:last-child { border-bottom: 1px solid #333; }
+.gallery-category summary {
     cursor: pointer;
-    padding: 25px;
+    list-style: none;
+    padding: 23px 5px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 15px;
-}
-
-summary::-webkit-details-marker { display: none; }
-
-.category-name {
     font-size: 19px;
-    font-weight: bold;
-    text-transform: uppercase;
+    font-weight: 700;
     letter-spacing: 1px;
 }
-
-.category-count {
-    display: block;
-    margin-top: 7px;
-    color: var(--muted);
-    font-size: 12px;
-    font-weight: normal;
-    letter-spacing: 1px;
-}
-
-.plus {
+.gallery-category summary::-webkit-details-marker { display: none; }
+.gallery-category summary::after {
+    content: "+";
     color: var(--gold);
-    font-size: 26px;
+    font-size: 27px;
 }
-
-details[open] .plus { transform: rotate(45deg); }
-
-.gallery-links {
-    padding: 0 25px 25px;
+.gallery-category[open] summary::after { content: "−"; }
+.gallery-count {
+    color: #888;
+    font-size: 12px;
+    margin-left: auto;
+    margin-right: 20px;
+}
+.gallery-list {
+    padding: 0 5px 22px;
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
     gap: 10px;
 }
-
-.gallery-links a {
-    padding: 13px 14px;
-    background: #242424;
-    color: #e5e5e5;
-    font-size: 12px;
+.gallery-list a {
+    color: #ddd;
+    background: #191919;
     border-left: 2px solid var(--gold);
-    transition: background .2s, color .2s;
+    padding: 15px;
+    line-height: 1.5;
+    transition: .2s ease;
 }
-
-.gallery-links a:hover {
-    background: var(--gold);
-    color: #080808;
+.gallery-list a:hover {
+    background: #292929;
+    color: var(--gold);
 }
-
-.about {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 60px;
-    align-items: center;
+.gallery-footer {
+    text-align: center;
+    margin-top: 45px;
 }
-
-.about img {
-    width: 100%;
-    display: block;
-    object-fit: cover;
-    max-height: 480px;
+.gallery-footer a {
+    color: var(--gold);
+    letter-spacing: 2px;
+    font-size: 12px;
+    font-weight: bold;
 }
-
-.about-copy p {
-    color: var(--muted);
-    line-height: 1.9;
-}
-
-.services {
-    background: #101010;
-}
-
+.services { background: #101010; }
 .service-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 20px;
 }
-
 .service {
     padding: 30px;
     border: 1px solid #303030;
     background: #181818;
 }
-
 .service h3 {
     color: var(--gold);
     text-transform: uppercase;
     font-size: 16px;
     letter-spacing: 1px;
 }
-
 .service p {
     color: var(--muted);
     font-size: 14px;
     line-height: 1.7;
 }
-
 .connect { text-align: center; }
-
 .connect-links {
     display: flex;
     flex-wrap: wrap;
@@ -255,7 +208,6 @@ details[open] .plus { transform: rotate(45deg); }
     gap: 12px;
     margin-top: 30px;
 }
-
 .connect-links a {
     border: 1px solid #555;
     padding: 15px 22px;
@@ -263,12 +215,10 @@ details[open] .plus { transform: rotate(45deg); }
     letter-spacing: 1.5px;
     text-transform: uppercase;
 }
-
 .connect-links a:hover {
     border-color: var(--gold);
     color: var(--gold);
 }
-
 footer {
     padding: 30px 8%;
     border-top: 1px solid #292929;
@@ -278,7 +228,6 @@ footer {
     color: var(--muted);
     font-size: 12px;
 }
-
 footer span { color: var(--gold); }
 
 @media (max-width: 700px) {
@@ -286,10 +235,8 @@ footer span { color: var(--gold); }
     nav { gap: 13px; font-size: 10px; }
     .hero { min-height: 620px; }
     section { padding: 75px 6%; }
-    .category-grid,
-    .about,
     .service-grid { grid-template-columns: 1fr; }
-    .gallery-links { grid-template-columns: 1fr; }
+    .gallery-list { grid-template-columns: 1fr; }
     footer { flex-direction: column; }
 }
 </style>
@@ -318,146 +265,26 @@ footer span { color: var(--gold); }
     </div>
 </div>
 
-
 <section id="portfolio" class="portfolio-section">
-  <div class="section-heading">
-    <p class="eyebrow">THE PORTFOLIO</p>
-    <h2>Captured Moments<span>.</span></h2>
-    <p class="section-intro">
-      A collection of moments from the field, the court, and the community.
-    </p>
-  </div>
+    <div class="section-heading">
+        <p class="eyebrow">THE PORTFOLIO</p>
+        <h2>Captured Moments<span>.</span></h2>
+        <p class="section-intro">
+            A collection of moments from the field, the court, and the community.
+        </p>
+    </div>
 
-  <div class="gallery-categories" id="rkm-gallery"></div>
+    <div class="gallery-categories" id="rkm-gallery"></div>
 
-  <div class="gallery-footer">
-    <a href="https://linktr.ee/ryankindmedia"
-       target="_blank" rel="noopener">
-      EXPLORE THE COMPLETE PHOTO ARCHIVE ↗
-    </a>
-  </div>
+    <div class="gallery-footer">
+        <a href="https://linktr.ee/ryankindmedia" target="_blank" rel="noopener">
+            EXPLORE THE COMPLETE PHOTO ARCHIVE ↗
+        </a>
+    </div>
 </section>
 
-<style>
-.portfolio-section {
-  background: #101010;
-  color: #fff;
-  padding: 90px 7%;
-}
-
-.section-heading {
-  max-width: 750px;
-  margin: 0 auto 45px;
-  text-align: center;
-}
-
-.eyebrow {
-  color: #c9a44c;
-  letter-spacing: 4px;
-  font-size: 12px;
-  font-weight: 700;
-}
-
-.section-heading h2 {
-  font-size: clamp(36px, 6vw, 62px);
-  margin: 12px 0;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-}
-
-.section-heading h2 span {
-  color: #c9a44c;
-}
-
-.section-intro {
-  color: #aaa;
-  line-height: 1.7;
-}
-
-.gallery-categories {
-  max-width: 950px;
-  margin: auto;
-}
-
-.gallery-category {
-  border-top: 1px solid #333;
-}
-
-.gallery-category:last-child {
-  border-bottom: 1px solid #333;
-}
-
-.gallery-category summary {
-  cursor: pointer;
-  list-style: none;
-  padding: 23px 5px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 19px;
-  font-weight: 700;
-  letter-spacing: 1px;
-}
-
-.gallery-category summary::-webkit-details-marker {
-  display: none;
-}
-
-.gallery-category summary::after {
-  content: "+";
-  color: #c9a44c;
-  font-size: 27px;
-}
-
-.gallery-category[open] summary::after {
-  content: "−";
-}
-
-.gallery-count {
-  color: #888;
-  font-size: 12px;
-  margin-left: auto;
-  margin-right: 20px;
-}
-
-.gallery-list {
-  padding: 0 5px 22px;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-  gap: 10px;
-}
-
-.gallery-list a {
-  color: #ddd;
-  text-decoration: none;
-  background: #191919;
-  border-left: 2px solid #c9a44c;
-  padding: 15px;
-  line-height: 1.5;
-  transition: .2s ease;
-}
-
-.gallery-list a:hover {
-  background: #292929;
-  color: #c9a44c;
-}
-
-.gallery-footer {
-  text-align: center;
-  margin-top: 45px;
-}
-
-.gallery-footer a {
-  color: #c9a44c;
-  text-decoration: none;
-  letter-spacing: 2px;
-  font-size: 12px;
-  font-weight: bold;
-}
-</style>
-
-<script></script>
-<script></script>const galleries = {
+<script>
+const galleries = {
   "Football": [
     ["Westhampton Beach vs Plainedge Conf 3 LIC", "https://www.amazon.com/photos/shared/lMQoNmNCQd-xn4uaqwj2Sw.DkpVfjfKs7DEVAamjfCkZk"],
     ["Ward Melville vs Massapequa Conf 1 LIC", "https://www.amazon.com/photos/shared/vy5EAYwbQr63J_ZwZcO5Fg.7zccmOS9nvrxrvwLv1qE35"],
@@ -672,38 +499,39 @@ footer span { color: var(--gold); }
     ["Seaford Blazers 12u - 7/3/2024", "https://photos.app.goo.gl/EKiEdoawFiMVsBih7"],
     ["Seaford Blazers - Spring 2024", "https://photos.app.goo.gl/GKMyuCHgDUKCyKpf8"]
   ]
-};<script></script>
+};
 
 const container = document.getElementById("rkm-gallery");
 
 Object.entries(galleries).forEach(([category, events]) => {
-  const details = document.createElement("details");
-  details.className = "gallery-category";
+    const details = document.createElement("details");
+    details.className = "gallery-category";
 
-  const summary = document.createElement("summary");
-  summary.textContent = category;
+    const summary = document.createElement("summary");
+    summary.textContent = category;
 
-  const count = document.createElement("span");
-  count.className = "gallery-count";
-  count.textContent = `${events.length} ALBUMS`;
-  summary.appendChild(count);
+    const count = document.createElement("span");
+    count.className = "gallery-count";
+    count.textContent = `${events.length} ALBUMS`;
+    summary.appendChild(count);
 
-  const list = document.createElement("div");
-  list.className = "gallery-list";
+    const list = document.createElement("div");
+    list.className = "gallery-list";
 
-  events.forEach(([title, url]) => {
-    const link = document.createElement("a");
-    link.href = url;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.textContent = title + " ↗";
-    list.appendChild(link);
-  });
+    events.forEach(([title, url]) => {
+        const link = document.createElement("a");
+        link.href = url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = title + " ↗";
+        list.appendChild(link);
+    });
 
-  details.appendChild(summary);
-  details.appendChild(list);
-  container.appendChild(details);
+    details.appendChild(summary);
+    details.appendChild(list);
+    container.appendChild(details);
 });
+</script>
 
 <section class="services">
     <div class="section-heading">
@@ -744,116 +572,6 @@ Object.entries(galleries).forEach(([category, events]) => {
     <div>© 2026 <span>RYAN KIND MEDIA</span>. All rights reserved.</div>
     <div>Sports · Events · Stories</div>
 </footer>
-
-<script>
-const galleries = [
-    {
-        name: "Football",
-        links: [
-            "https://www.amazon.com/photos/shared/lMQoNmNCQd-xn4uaqwj2Sw.DkpVfjfKs7DEVAamjfCkZk",
-            "https://www.amazon.com/photos/shared/vy5EAYwbQr63J_ZwZcO5Fg.7zccmOS9nvrxrvwLv1qE35",
-            "https://www.amazon.com/photos/shared/QThLEMtwSCm6RFhteMxlwQ.ZBrBzYN103J-yt5hHFrkl_",
-            "https://www.amazon.com/photos/shared/m6f4e2PvR1yi_DlwRfx4hQ.Eqj0nonif-e0AiwC7yOPj7",
-            "https://www.amazon.com/photos/shared/udTA0iN2QC22umlVkd6XDw.V13M9HcteyCJ1evTcnZHRD",
-            "https://www.amazon.com/photos/shared/zRUlgtHbQxK8CH-ROaJwCA.QV3a3qEH0_0kiJZaaFnNkH",
-            "https://www.amazon.com/photos/shared/s54LGljEQbaIxAgegSnFGA.lGlQQDvHZsR3WP9x5DG1cW",
-            "https://www.amazon.com/photos/shared/OQuTFVNHQ82muUOZYZ34IQ.KH77T5b2XAlmEhUuH6186j",
-            "https://www.amazon.com/photos/shared/VDOOIHlQTY-YP8LrimOMsA.6D8FjHP8Qgsloz0Hg_xC6O",
-            "https://www.amazon.com/photos/shared/8R9DwY9CRP6MlSlLtAPYGQ.DfdGFf9AU0YSt6RJxPBoZ2",
-            "https://www.amazon.com/photos/shared/jNDx0QyVQVKVP_y-1VNCZw.8deRomFINdllttsLPXgec7",
-            "https://www.amazon.com/photos/shared/ICpgNntFRdKOOEQBqSZbng.LxhH31PFjY2e0V9NL-Qiso",
-            "https://www.amazon.com/photos/shared/o6yg0lrrTn2caB0HEjsHlg.sdO_-wwVX4g_wE9lGc22VU",
-            "https://www.amazon.com/photos/shared/-xlUTnDYSf2xr8X2qHd7eA.0ulfO2Rn6bA78IEQ3Glue_",
-            "https://www.amazon.com/photos/shared/o_NYnQQoTVG0SuSYDTaGFA.vGbJkr4S_5_X6DAFvswqRi",
-            "https://www.amazon.com/photos/shared/GMe14_GTRLC4zoqil_zNwA.KprSuKbfnhMzSMp5a9qq7Z",
-            "https://www.amazon.com/photos/shared/Cpn7RPWGRRyIIK0UzY34eA.e2iFdsimQFVeHES_FOR-nN",
-            "https://www.amazon.com/photos/shared/1UD0ZFJeSymqLYvZ0nLgWg.DXkrG1xGzpk6xqOLrxv3Ov",
-            "https://www.amazon.com/photos/shared/9capVVhhTXCiliLBwsfxWw.5tRzhtjJJ_0p1wVNUUbeEp",
-            "https://www.amazon.com/photos/shared/px2gxlsaRG-USbg3ENMTBw.k21nRFV549Q6blGmByd-zL",
-            "https://www.amazon.com/photos/shared/V3cmK-MdRTyeMo4l03n_rw.w3ilOQSFuC5eZsOjutleXY",
-            "https://www.amazon.com/photos/shared/Szvd9YfjQ923W1p8cgd8Rw.3zWTqcDi1WabsVQxhy2OFh",
-            "https://www.amazon.com/photos/shared/dgEY32LZTluG9oVQ00ZMSg.eADx2TasR3WRjPFAfNkurM",
-            "https://www.amazon.com/photos/shared/ycvxfDAaRruEiDeOzk2uNQ.C9NTDi4K0JE8wZKgml3upy",
-            "https://www.amazon.com/photos/shared/n58d2rIbRZmUxWYwutxfGg.R9r7h732tDq-rYUvCG5osg",
-            "https://www.amazon.com/photos/shared/Enc3oz8TTf2Qy-nDFWp3eQ.98zW6HQ1P7KNQ7Sw_1ZKVX",
-            "https://www.amazon.com/photos/shared/7Db2MbEYRzyA-Ch6Gn_WMA.xgdDdTB42CwuINNmRESMsz",
-            "https://www.amazon.com/photos/shared/K-8Q-BJhTPuhU3nWAYObQw.HlgWsa1i8xoHeadUa_uItL",
-            "https://tr.ee/m42-J9DCse",
-            "https://tr.ee/Kb6Hdbk6kz",
-            "https://tr.ee/u6oeLILqu-",
-            "https://tr.ee/-4XIHdTRkg",
-            "https://tr.ee/T-h7zeOxsC"
-        ]
-    },
-    {
-        name: "Women's Soccer",
-        links: [
-            "https://www.amazon.com/photos/shared/9myuLj0aRjOR96aPdKuxzA.YJIHZ8G93GacrwVQcE6YPc"
-        ]
-    },
-    {
-        name: "Men's Soccer",
-        links: [
-            "https://www.amazon.com/photos/shared/aK2eiCvkSfuSDZvViB5myQ.HG-qJC9JlOb78RD8tBktXb"
-        ]
-    },
-    {
-        name: "School & Community Events",
-        links: [
-            "https://www.amazon.com/photos/shared/9capVVhhTXCiliLBwsfxWw.5tRzhtjJJ_0p1wVNUUbeEp",
-            "https://www.amazon.com/photos/shared/bvEHEj1mT9GVjaa47eCXQQ.DoIkIVkMNvPclVLBQ5TaqZ",
-            "https://www.amazon.com/photos/shared/Szvd9YfjQ923W1p8cgd8Rw.3zWTqcDi1WabsVQxhy2OFh",
-            "https://www.amazon.com/photos/shared/0O2G91PuSsyTBwbFyDpn6w.Yvq-iCpYmc4ayYh2nciSvS",
-            "https://www.amazon.com/photos/shared/USQLAQXsTWW8RCE_F-YeFA._U1ImNRr14EXz1OQ2OV1_k"
-        ]
-    },
-    {
-        name: "Volleyball",
-        links: [
-            "https://www.amazon.com/photos/shared/S8yRoy2lTeuWXsaMA66CVg.g7uQdY6ZgUg65nrYQsymaf",
-            "https://tr.ee/BkzlMtIxmT"
-        ]
-    },
-    {
-        name: "Field Hockey",
-        links: [
-            "https://www.amazon.com/photos/shared/ARbezp02Rbueff7Fj_bjLA.8oCGSqRP1uoS4s6VPYgEAF",
-            "https://www.amazon.com/photos/shared/fxeKwFKrScKFnAZde5q-YQ.ikplCUNFYjHOTIVJsipi-X"
-        ]
-    }
-];
-
-const container = document.getElementById("gallery-categories");
-
-galleries.forEach(category => {
-    const details = document.createElement("details");
-
-    const summary = document.createElement("summary");
-    summary.innerHTML = `
-        <div>
-            <div class="category-name">${category.name}</div>
-            <span class="category-count">${category.links.length} PHOTO GALLER${category.links.length === 1 ? "Y" : "IES"}</span>
-        </div>
-        <span class="plus">+</span>
-    `;
-
-    const linkContainer = document.createElement("div");
-    linkContainer.className = "gallery-links";
-
-    category.links.forEach((url, index) => {
-        const link = document.createElement("a");
-        link.href = url;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        link.textContent = `VIEW GALLERY ${String(index + 1).padStart(2, "0")} ↗`;
-        linkContainer.appendChild(link);
-    });
-
-    details.appendChild(summary);
-    details.appendChild(linkContainer);
-    container.appendChild(details);
-});
-</script>
 
 </body>
 </html>
