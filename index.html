@@ -2,13 +2,391 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ryan Kind Media</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ryan Kind Media | Sports & Event Photography</title>
+<meta name="description" content="Ryan Kind Media captures high school and collegiate sports, school events, and community moments.">
+<style>
+:root {
+    --black: #090909;
+    --dark: #151515;
+    --white: #f7f7f7;
+    --gold: #d5ad55;
+    --gray: #a5a5a5;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--black);
+    color: var(--white);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(9,9,9,.96);
+    border-bottom: 1px solid #292929;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: var(--gold);
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: color .2s;
+}
+
+nav a:hover {
+    color: var(--gold);
+}
+
+.hero {
+    min-height: 620px;
+    display: flex;
+    align-items: center;
+    padding: 80px 9%;
+    background:
+        linear-gradient(90deg, rgba(0,0,0,.94), rgba(0,0,0,.55), rgba(0,0,0,.2)),
+        url("images/004A0561%20%282026-11-17T00_42_02.413%29.jpg") center 35% / cover;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-size: 12px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    font-weight: bold;
+    margin-bottom: 22px;
+}
+
+h1 {
+    font-size: clamp(48px, 8vw, 88px);
+    line-height: .98;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -3px;
+}
+
+.hero h1 span {
+    color: var(--gold);
+}
+
+.hero p {
+    color: #ddd;
+    font-size: 16px;
+    line-height: 1.8;
+    margin: 25px 0 30px;
+    max-width: 490px;
+}
+
+.button {
+    display: inline-block;
+    border: 1px solid var(--gold);
+    color: var(--white);
+    padding: 15px 25px;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: .2s;
+}
+
+.button:hover {
+    background: var(--gold);
+    color: var(--black);
+}
+
+section {
+    padding: 90px 8%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-heading .eyebrow {
+    margin-bottom: 12px;
+}
+
+h2 {
+    font-size: clamp(30px, 5vw, 46px);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.gold-line {
+    width: 55px;
+    height: 3px;
+    background: var(--gold);
+    margin: 20px auto 0;
+}
+
+.portfolio {
+    background: #111;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.gallery img {
+    width: 100%;
+    height: 290px;
+    object-fit: cover;
+    display: block;
+    cursor: pointer;
+    transition: transform .3s, opacity .3s;
+}
+
+.gallery img:hover {
+    transform: scale(1.025);
+    opacity: .85;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.service {
+    background: var(--dark);
+    padding: 35px 28px;
+    border-bottom: 2px solid var(--gold);
+}
+
+.service-number {
+    color: var(--gold);
+    font-size: 13px;
+    letter-spacing: 3px;
+    margin-bottom: 22px;
+}
+
+.service h3 {
+    font-size: 19px;
+    text-transform: uppercase;
+    line-height: 1.4;
+    margin-bottom: 15px;
+}
+
+.service p {
+    color: var(--gray);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.about {
+    background: #111;
+    text-align: center;
+}
+
+.about p {
+    max-width: 720px;
+    margin: 25px auto 0;
+    color: #bbb;
+    line-height: 1.9;
+    font-size: 16px;
+}
+
+.contact {
+    text-align: center;
+}
+
+.contact p {
+    color: #bbb;
+    line-height: 1.8;
+    margin: 20px auto 30px;
+}
+
+footer {
+    border-top: 1px solid #292929;
+    padding: 30px 8%;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    color: #888;
+    font-size: 12px;
+}
+
+footer span {
+    color: var(--gold);
+}
+
+@media (max-width: 750px) {
+    header {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    nav {
+        gap: 16px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    nav a {
+        font-size: 10px;
+    }
+
+    .hero {
+        min-height: 540px;
+        padding: 65px 7%;
+    }
+
+    .gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .gallery img {
+        height: 210px;
+    }
+
+    .services-grid {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 65px 7%;
+    }
+}
+</style>
 </head>
+
 <body>
-    <h1>Ryan Kind Media</h1>
-    <p>Creative Media & Production</p>
-    <p>Our website is coming soon.</p>
+
+<header>
+    <a href="#" class="logo">RK <span>|</span> RYAN KIND MEDIA</a>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+    <div class="hero-content">
+        <div class="eyebrow">Sports & Event Photography</div>
+        <h1>Capturing<br>the <span>Moment.</span></h1>
+        <p>Defining the legacy, one frame at a time. Bringing the energy, emotion, and unforgettable moments of sports and community events to life.</p>
+        <a href="#portfolio" class="button">Explore the Portfolio →</a>
+    </div>
+</section>
+
+<section class="portfolio" id="portfolio">
+    <div class="section-heading">
+        <div class="eyebrow">The Work</div>
+        <h2>Selected Portfolio</h2>
+        <div class="gold-line"></div>
+    </div>
+
+    <div class="gallery">
+        <img src="images/004A0561%20%282026-11-17T00_42_02.413%29.jpg" alt="Sports photography">
+        <img src="images/004A1687%20%282026-11-22T13_31_50.677%29.jpg" alt="Sports photography">
+        <img src="images/004A3232%20%282026-11-28T17_09_30.713%29.jpg" alt="Sports photography">
+        <img src="images/004A4162%20%282026-11-29T13_09_16.163%29.jpg" alt="Sports photography">
+        <img src="images/004A5115%20%282026-11-29T17_12_33.775%29.jpg" alt="Sports photography">
+        <img src="images/AR2I1579%20%282026-11-28T17_12_47.208%29.jpg" alt="Sports photography">
+        <img src="images/AR2I1612.jpg" alt="Sports photography">
+        <img src="images/AR2I9586.jpg" alt="Sports photography">
+        <img src="images/copy-of-lfcov260125_photos.avif" alt="Sports and event photography">
+        <img src="images/lfcov260125_photos.avif" alt="Sports and event photography">
+    </div>
+</section>
+
+<section id="services">
+    <div class="section-heading">
+        <div class="eyebrow">What We Do</div>
+        <h2>Our Services</h2>
+        <div class="gold-line"></div>
+    </div>
+
+    <div class="services-grid">
+        <div class="service">
+            <div class="service-number">01 / HIGH SCHOOL</div>
+            <h3>High School Sports Photography</h3>
+            <p>Capturing the competition, emotion, and defining moments of high school athletics.</p>
+        </div>
+
+        <div class="service">
+            <div class="service-number">02 / COLLEGIATE</div>
+            <h3>Collegiate Sports Photography</h3>
+            <p>Professional coverage of collegiate athletics, athletes, teams, and game-day experiences.</p>
+        </div>
+
+        <div class="service">
+            <div class="service-number">03 / COMMUNITY</div>
+            <h3>School & Community Events</h3>
+            <p>Preserving the memories, celebrations, traditions, and moments that bring communities together.</p>
+        </div>
+    </div>
+</section>
+
+<section class="about" id="about">
+    <div class="section-heading">
+        <div class="eyebrow">Behind the Lens</div>
+        <h2>About Ryan Kind Media</h2>
+        <div class="gold-line"></div>
+    </div>
+    <p>Ryan Kind Media is dedicated to capturing the moments that matter. From the intensity of game day to the excitement of school and community events, our goal is to preserve the experiences, emotions, and stories behind every photograph.</p>
+</section>
+
+<section class="contact" id="contact">
+    <div class="section-heading">
+        <div class="eyebrow">Let's Work Together</div>
+        <h2>Make Your Moment Last.</h2>
+        <div class="gold-line"></div>
+    </div>
+    <p>Looking for sports or event photography coverage?<br>Let's make something memorable.</p>
+    <a class="button" href="https://linktr.ee/ryankindmedia" target="_blank" rel="noopener">Contact Ryan Kind Media →</a>
+</section>
+</main>
+
+<footer>
+    <div><span>RYAN KIND MEDIA</span> | Sports & Event Photography</div>
+    <div>© 2026 Ryan Kind Media. All rights reserved.</div>
+</footer>
+
 </body>
 </html>
