@@ -523,7 +523,36 @@ galleries["School & Community Events"].push(
   ["Vikings Kickoff Dinner 9.3.25", "https://www.amazon.com/photos/shared/9zrMEbD3SGqSmzCs7J1FHg.WOrqpgGvwp9pzSBb_ktwB4"]
 );
 
+
 const container = document.getElementById("rkm-gallery");
+
+// Extract event dates from album titles
+function getEventDate(title) {
+    // Look for dates such as 3.15.26, 11/2/25, or 10-4-25
+    const dateMatch = title.match(
+        /(\d{1,2})[./-](\d{1,2})[./-](\d{2,4})/
+    );
+
+    if (dateMatch) {
+        let year = Number(dateMatch[3]);
+        if (year < 100) year += 2000;
+
+        const month = Number(dateMatch[1]);
+        const day = Number(dateMatch[2]);
+
+        return new Date(year, month - 1, day).getTime();
+    }
+
+    // If only a year is listed, place it within that year
+    const yearMatch = title.match(/\b(20\d{2})\b/);
+
+    if (yearMatch) {
+        return new Date(Number(yearMatch[1]), 0, 1).getTime();
+    }
+
+    // Albums without dates will appear at the bottom
+    return null;
+}
 
 Object.entries(galleries).forEach(([category, events]) => {
     const details = document.createElement("details");
@@ -540,7 +569,27 @@ Object.entries(galleries).forEach(([category, events]) => {
     const list = document.createElement("div");
     list.className = "gallery-list";
 
-    events.forEach(([title, url]) => {
+    // Sort newest to oldest, keeping undated albums at the bottom
+    const sortedEvents = events
+        .map((event, index) => ({
+            event,
+            index,
+            date: getEventDate(event[0])
+        }))
+        .sort((a, b) => {
+            if (a.date === null && b.date === null) {
+                return a.index - b.index;
+            }
+
+            if (a.date === null) return 1;
+            if (b.date === null) return -1;
+
+            return b.date - a.date || a.index - b.index;
+        });
+
+    sortedEvents.forEach(({ event }) => {
+        const [title, url] = event;
+
         const link = document.createElement("a");
         link.href = url;
         link.target = "_blank";
@@ -553,6 +602,7 @@ Object.entries(galleries).forEach(([category, events]) => {
     details.appendChild(list);
     container.appendChild(details);
 });
+
 </script>
 
 <section class="services">
