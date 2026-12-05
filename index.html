@@ -5,14 +5,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ryan Kind Media | Sports & Event Photography</title>
-<meta name="description" content="Ryan Kind Media captures high school and collegiate sports, school events, and community moments.">
+<meta name="description" content="Ryan Kind Media provides high school and collegiate sports photography and school and community event coverage.">
+
 <style>
 :root {
     --black: #090909;
     --dark: #151515;
     --white: #f7f7f7;
     --gold: #d5ad55;
-    --gray: #a5a5a5;
+    --gray: #aaa;
 }
 
 * {
@@ -37,7 +38,7 @@ header {
     position: sticky;
     top: 0;
     z-index: 10;
-    background: rgba(9,9,9,.96);
+    background: rgba(9,9,9,.97);
     border-bottom: 1px solid #292929;
     padding: 20px 7%;
     display: flex;
@@ -46,9 +47,9 @@ header {
 }
 
 .logo {
-    font-size: 22px;
+    font-size: 24px;
     font-weight: 900;
-    letter-spacing: 2px;
+    letter-spacing: 3px;
 }
 
 .logo span {
@@ -57,11 +58,12 @@ header {
 
 nav {
     display: flex;
-    gap: 30px;
+    gap: 25px;
+    align-items: center;
 }
 
 nav a {
-    font-size: 12px;
+    font-size: 11px;
     text-transform: uppercase;
     letter-spacing: 1px;
     transition: color .2s;
@@ -72,7 +74,7 @@ nav a:hover {
 }
 
 .hero {
-    min-height: 620px;
+    min-height: 650px;
     display: flex;
     align-items: center;
     padding: 80px 9%;
@@ -157,29 +159,66 @@ h2 {
     margin: 20px auto 0;
 }
 
+/* PORTFOLIO ALBUMS */
+
 .portfolio {
     background: #111;
 }
 
-.gallery {
+.album-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 15px;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
 }
 
-.gallery img {
+.album {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    background: var(--dark);
+    min-height: 230px;
+    border: 1px solid #292929;
+}
+
+.album img {
     width: 100%;
-    height: 290px;
+    height: 230px;
     object-fit: cover;
     display: block;
-    cursor: pointer;
-    transition: transform .3s, opacity .3s;
+    opacity: .68;
+    transition: transform .4s, opacity .4s;
 }
 
-.gallery img:hover {
-    transform: scale(1.025);
-    opacity: .85;
+.album:hover img {
+    transform: scale(1.07);
+    opacity: .95;
 }
+
+.album-info {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 20px;
+    background: linear-gradient(transparent, rgba(0,0,0,.92));
+}
+
+.album-info h3 {
+    font-size: 18px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.album-info span {
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-top: 9px;
+    text-transform: uppercase;
+}
+
+/* SERVICES */
 
 .services-grid {
     display: grid;
@@ -213,6 +252,8 @@ h2 {
     line-height: 1.8;
 }
 
+/* ABOUT */
+
 .about {
     background: #111;
     text-align: center;
@@ -224,6 +265,54 @@ h2 {
     color: #bbb;
     line-height: 1.9;
     font-size: 16px;
+}
+
+/* CONNECT */
+
+.connect {
+    background: #101010;
+    text-align: center;
+}
+
+.connect-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+.connect-card {
+    display: block;
+    background: #191919;
+    border: 1px solid #333;
+    padding: 25px;
+    text-align: left;
+    transition: border .2s, transform .2s;
+}
+
+.connect-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-3px);
+}
+
+.connect-card small {
+    display: block;
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.connect-card h3 {
+    font-size: 18px;
+}
+
+.connect-card p {
+    font-size: 12px;
+    color: var(--gray);
+    margin-top: 8px;
 }
 
 .contact {
@@ -251,6 +340,12 @@ footer span {
     color: var(--gold);
 }
 
+@media (max-width: 900px) {
+    .album-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
 @media (max-width: 750px) {
     header {
         flex-direction: column;
@@ -258,7 +353,7 @@ footer span {
     }
 
     nav {
-        gap: 16px;
+        gap: 14px;
         flex-wrap: wrap;
         justify-content: center;
     }
@@ -272,20 +367,26 @@ footer span {
         padding: 65px 7%;
     }
 
-    .gallery {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .gallery img {
-        height: 210px;
-    }
-
     .services-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .connect-grid {
         grid-template-columns: 1fr;
     }
 
     section {
         padding: 65px 7%;
+    }
+}
+
+@media (max-width: 450px) {
+    .album-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .album img {
+        height: 250px;
     }
 }
 </style>
@@ -294,20 +395,22 @@ footer span {
 <body>
 
 <header>
-    <a href="#" class="logo">RK <span>|</span> RYAN KIND MEDIA</a>
+    <a href="#home" class="logo">RKM<span>.</span></a>
+
     <nav>
         <a href="#home">Home</a>
         <a href="#portfolio">Portfolio</a>
         <a href="#services">Services</a>
         <a href="#about">About</a>
-        <a href="#contact">Contact</a>
+        <a href="#connect">Connect</a>
     </nav>
 </header>
 
 <main>
+
 <section class="hero" id="home">
     <div class="hero-content">
-        <div class="eyebrow">Sports & Event Photography</div>
+        <div class="eyebrow">Ryan Kind Media | Sports & Event Photography</div>
         <h1>Capturing<br>the <span>Moment.</span></h1>
         <p>Defining the legacy, one frame at a time. Bringing the energy, emotion, and unforgettable moments of sports and community events to life.</p>
         <a href="#portfolio" class="button">Explore the Portfolio →</a>
@@ -317,21 +420,76 @@ footer span {
 <section class="portfolio" id="portfolio">
     <div class="section-heading">
         <div class="eyebrow">The Work</div>
-        <h2>Selected Portfolio</h2>
+        <h2>Explore the Portfolio</h2>
         <div class="gold-line"></div>
     </div>
 
-    <div class="gallery">
-        <img src="images/004A0561%20%282026-11-17T00_42_02.413%29.jpg" alt="Sports photography">
-        <img src="images/004A1687%20%282026-11-22T13_31_50.677%29.jpg" alt="Sports photography">
-        <img src="images/004A3232%20%282026-11-28T17_09_30.713%29.jpg" alt="Sports photography">
-        <img src="images/004A4162%20%282026-11-29T13_09_16.163%29.jpg" alt="Sports photography">
-        <img src="images/004A5115%20%282026-11-29T17_12_33.775%29.jpg" alt="Sports photography">
-        <img src="images/AR2I1579%20%282026-11-28T17_12_47.208%29.jpg" alt="Sports photography">
-        <img src="images/AR2I1612.jpg" alt="Sports photography">
-        <img src="images/AR2I9586.jpg" alt="Sports photography">
-        <img src="images/copy-of-lfcov260125_photos.avif" alt="Sports and event photography">
-        <img src="images/lfcov260125_photos.avif" alt="Sports and event photography">
+    <div class="album-grid">
+
+        <a class="album" href="https://linktr.ee/ryankindmedia" target="_blank" rel="noopener">
+            <img src="images/004A0561%20%282026-11-17T00_42_02.413%29.jpg" alt="Football photography">
+            <div class="album-info">
+                <h3>Football</h3>
+                <span>Explore Galleries ↗</span>
+            </div>
+        </a>
+
+        <a class="album" href="https://linktr.ee/ryankindmedia" target="_blank" rel="noopener">
+            <img src="images/004A1687%20%282026-11-22T13_31_50.677%29.jpg" alt="Basketball photography">
+            <div class="album-info">
+                <h3>Basketball</h3>
+                <span>Explore Galleries ↗</span>
+            </div>
+        </a>
+
+        <a class="album" href="https://linktr.ee/ryankindmedia" target="_blank" rel="noopener">
+            <img src="images/004A3232%20%282026-11-28T17_09_30.713%29.jpg" alt="Baseball photography">
+            <div class="album-info">
+                <h3>Baseball & Softball</h3>
+                <span>Explore Galleries ↗</span>
+            </div>
+        </a>
+
+        <a class="album" href="https://linktr.ee/ryankindmedia" target="_blank" rel="noopener">
+            <img src="images/004A4162%20%282026-11-29T13_09_16.163%29.jpg" alt="Lacrosse photography">
+            <div class="album-info">
+                <h3>Lacrosse</h3>
+                <span>Explore Galleries ↗</span>
+            </div>
+        </a>
+
+        <a class="album" href="https://linktr.ee/ryankindmedia" target="_blank" rel="noopener">
+            <img src="images/004A5115%20%282026-11-29T17_12_33.775%29.jpg" alt="Soccer photography">
+            <div class="album-info">
+                <h3>Soccer</h3>
+                <span>Explore Galleries ↗</span>
+            </div>
+        </a>
+
+        <a class="album" href="https://linktr.ee/ryankindmedia" target="_blank" rel="noopener">
+            <img src="images/AR2I1579%20%282026-11-28T17_12_47.208%29.jpg" alt="Volleyball photography">
+            <div class="album-info">
+                <h3>Volleyball</h3>
+                <span>Explore Galleries ↗</span>
+            </div>
+        </a>
+
+        <a class="album" href="https://linktr.ee/ryankindmedia" target="_blank" rel="noopener">
+            <img src="images/AR2I1612.jpg" alt="Other sports photography">
+            <div class="album-info">
+                <h3>Other Sports</h3>
+                <span>Explore Galleries ↗</span>
+            </div>
+        </a>
+
+        <a class="album" href="https://linktr.ee/ryankindmedia" target="_blank" rel="noopener">
+            <img src="images/AR2I9586.jpg" alt="School and community events">
+            <div class="album-info">
+                <h3>School & Community Events</h3>
+                <span>Explore Galleries ↗</span>
+            </div>
+        </a>
+
     </div>
 </section>
 
@@ -369,7 +527,44 @@ footer span {
         <h2>About Ryan Kind Media</h2>
         <div class="gold-line"></div>
     </div>
+
     <p>Ryan Kind Media is dedicated to capturing the moments that matter. From the intensity of game day to the excitement of school and community events, our goal is to preserve the experiences, emotions, and stories behind every photograph.</p>
+</section>
+
+<section class="connect" id="connect">
+    <div class="section-heading">
+        <div class="eyebrow">Follow the Work</div>
+        <h2>Connect With RKM</h2>
+        <div class="gold-line"></div>
+    </div>
+
+    <div class="connect-grid">
+
+        <a class="connect-card" href="https://www.instagram.com/ryankindmedia/" target="_blank" rel="noopener">
+            <small>Instagram</small>
+            <h3>@ryankindmedia ↗</h3>
+            <p>Follow the latest photography and updates.</p>
+        </a>
+
+        <a class="connect-card" href="https://www.newsday.com/long-island/li-life/ryan-kind-media-seaford-slrdkpzj" target="_blank" rel="noopener">
+            <small>Featured In The News</small>
+            <h3>Newsday Feature ↗</h3>
+            <p>Read about Ryan Kind Media in Newsday.</p>
+        </a>
+
+        <a class="connect-card" href="https://ryankindmedia.myportfolio.com/" target="_blank" rel="noopener">
+            <small>Photography Website</small>
+            <h3>Original Portfolio ↗</h3>
+            <p>Explore Ryan's existing photography collections.</p>
+        </a>
+
+        <a class="connect-card" href="https://linktr.ee/ryankindmedia" target="_blank" rel="noopener">
+            <small>All Links & Galleries</small>
+            <h3>Ryan Kind Media Linktree ↗</h3>
+            <p>Browse the complete collection of galleries and links.</p>
+        </a>
+
+    </div>
 </section>
 
 <section class="contact" id="contact">
@@ -378,13 +573,16 @@ footer span {
         <h2>Make Your Moment Last.</h2>
         <div class="gold-line"></div>
     </div>
+
     <p>Looking for sports or event photography coverage?<br>Let's make something memorable.</p>
+
     <a class="button" href="https://linktr.ee/ryankindmedia" target="_blank" rel="noopener">Contact Ryan Kind Media →</a>
 </section>
+
 </main>
 
 <footer>
-    <div><span>RYAN KIND MEDIA</span> | Sports & Event Photography</div>
+    <div><span>RKM</span> | Ryan Kind Media</div>
     <div>© 2026 Ryan Kind Media. All rights reserved.</div>
 </footer>
 
