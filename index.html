@@ -318,36 +318,404 @@ footer span { color: var(--gold); }
     </div>
 </div>
 
-<section class="portfolio" id="portfolio">
-    <div class="section-heading">
-        <div class="eyebrow">The Work</div>
-        <h2>Explore the Portfolio</h2>
-        <p>Select a category to explore individual photo galleries.</p>
-    </div>
 
-    <div class="category-grid" id="gallery-categories"></div>
+<section id="portfolio" class="portfolio-section">
+  <div class="section-heading">
+    <p class="eyebrow">THE PORTFOLIO</p>
+    <h2>Captured Moments<span>.</span></h2>
+    <p class="section-intro">
+      A collection of moments from the field, the court, and the community.
+    </p>
+  </div>
+
+  <div class="gallery-categories" id="rkm-gallery"></div>
+
+  <div class="gallery-footer">
+    <a href="https://linktr.ee/ryankindmedia"
+       target="_blank" rel="noopener">
+      EXPLORE THE COMPLETE PHOTO ARCHIVE ↗
+    </a>
+  </div>
 </section>
 
-<section class="about" id="about">
-    <div>
-        <img src="images/004A1687%20(2026-11-22T13_31_50.677).jpg"
-             alt="Ryan Kind Media photography">
-    </div>
-    <div class="about-copy">
-        <div class="eyebrow">Behind the Lens</div>
-        <h2>About Ryan Kind Media</h2>
-        <p>
-            Ryan Kind Media is dedicated to capturing the moments
-            that make sports and community experiences unforgettable.
-            From the intensity of competition to the memories made
-            beyond the field, every image tells a story.
-        </p>
-        <p>
-            Focused on high school athletics, collegiate sports,
-            and school and community events.
-        </p>
-    </div>
-</section>
+<style>
+.portfolio-section {
+  background: #101010;
+  color: #fff;
+  padding: 90px 7%;
+}
+
+.section-heading {
+  max-width: 750px;
+  margin: 0 auto 45px;
+  text-align: center;
+}
+
+.eyebrow {
+  color: #c9a44c;
+  letter-spacing: 4px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.section-heading h2 {
+  font-size: clamp(36px, 6vw, 62px);
+  margin: 12px 0;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.section-heading h2 span {
+  color: #c9a44c;
+}
+
+.section-intro {
+  color: #aaa;
+  line-height: 1.7;
+}
+
+.gallery-categories {
+  max-width: 950px;
+  margin: auto;
+}
+
+.gallery-category {
+  border-top: 1px solid #333;
+}
+
+.gallery-category:last-child {
+  border-bottom: 1px solid #333;
+}
+
+.gallery-category summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 23px 5px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.gallery-category summary::-webkit-details-marker {
+  display: none;
+}
+
+.gallery-category summary::after {
+  content: "+";
+  color: #c9a44c;
+  font-size: 27px;
+}
+
+.gallery-category[open] summary::after {
+  content: "−";
+}
+
+.gallery-count {
+  color: #888;
+  font-size: 12px;
+  margin-left: auto;
+  margin-right: 20px;
+}
+
+.gallery-list {
+  padding: 0 5px 22px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 10px;
+}
+
+.gallery-list a {
+  color: #ddd;
+  text-decoration: none;
+  background: #191919;
+  border-left: 2px solid #c9a44c;
+  padding: 15px;
+  line-height: 1.5;
+  transition: .2s ease;
+}
+
+.gallery-list a:hover {
+  background: #292929;
+  color: #c9a44c;
+}
+
+.gallery-footer {
+  text-align: center;
+  margin-top: 45px;
+}
+
+.gallery-footer a {
+  color: #c9a44c;
+  text-decoration: none;
+  letter-spacing: 2px;
+  font-size: 12px;
+  font-weight: bold;
+}
+</style>
+
+<script>
+const linktree = "https://linktr.ee/ryankindmedia";
+
+const galleries = {
+  "Football": [
+    "Westhampton Beach vs Plainedge Conf 3 LIC",
+    "Ward Melville vs Massapequa Conf 1 LIC",
+    "Seaford vs Sayville Conf 4 LIC",
+    "Garden City vs Northport Conf 2 LIC",
+    "Plainedge vs Wantagh Conf 3 Final",
+    "Massapequa vs Oceanside Conf 1 Final",
+    "Floral Park vs Seaford Conf 4 Final",
+    "Garden City vs Carey Conf 2 Final",
+    "South Side vs Wantagh Semifinal",
+    "Plainedge vs Bethpage Semifinal",
+    "Farmingdale vs Oceanside Semifinal",
+    "Massapequa vs Port Washington Semifinal",
+    "Floral Park vs Malverne Semifinal",
+    "Lynbrook vs Seaford Semifinal",
+    "Carey vs Mepham Semifinal",
+    "Garden City vs MacArthur Semifinal",
+    "Bethpage vs Manhasset Quarterfinal",
+    "Seaford vs North Shore Quarterfinal",
+    "Seaford Football vs Cold Spring Harbor",
+    "Seaford Football vs Locust Valley",
+    "Seaford Football and Cheer Senior Night 2026",
+    "Massapequa Football vs Garden City 2026",
+    "Seaford Football vs South Side",
+    "Seaford Football vs Lynbrook 9.10.26",
+    "Kellenberg Football @ Chaminade 8.29.26",
+    "2025 Football Awards Dinner 12.10.25",
+    "Seaford vs Bayport-Blue Point LIC 11.29.25",
+    "Garden City vs East Islip LIC 11.29.25",
+    "Wantagh vs Sayville LIC 11.28.25",
+    "8th Grade Turkey Bowl 2025",
+    "Wantagh vs Bethpage Conf.3 Championship 11.22.25",
+    "Seaford vs Plainedge County Championship 11.21.25 Pregame",
+    "Wantagh vs Carey 11.16.25",
+    "Week 10 Seaford vs Lynbrook 11.15.25",
+    "Seaford vs West Hempstead Playoff 11.7.25",
+    "Seaford vs West Hempstead Playoff Pregame 11.7.25",
+    "Seaford at Plainedge 10.31.25",
+    "Vikings vs Malverne 10.10.25",
+    "Seaford Football @ ER 10.3.25",
+    "Seaford Football @LV 9.19.25",
+    "V Vikings Football vs CSH 9.12.25",
+    "Seaford Football vs West Hempstead 9.5.25",
+    "Seaford .MacArthur Scrimmage 8.29.25",
+    "Seaford Plainview V Football Practice 8.5.25",
+    "2025 Vikings Football Summer",
+    "HHHE Semifinal vs Smithtown West V Football 11.16.24",
+    "V Football Semifinal vs. Plainedge 11.14.24",
+    "Playoff Varsity Football vs ER 10.8.24",
+    "HHHE vs West Islip 10.26.24 V Football",
+    "Seaford V Football vs Wantagh 10.25.24",
+    "Vikings Varsity Football @ East Rockaway",
+    "Varsity Football Senior Night Ceremony",
+    "Vikings Varsity vs Locust Valley (10.10.24)",
+    "SMS Football vs. Berner 10/8/24",
+    "Vikings Varsity Football vs. Malverne (10/4/24)",
+    "Vikings Football vs. Plainedge (9.27.24)",
+    "Vikings Homecoming vs CSH 9/21/24",
+    "Salk vs Wantagh 9/20/24 Week 1",
+    "Vikings Varsity Football Week 1",
+    "Seaford Varsity Football - Green vs White Game",
+    "Seaford Football Practices 24'",
+    "Vikings vs Bethpage Scrimmage",
+    "Seaford JV vs CSH 10/2/2023",
+    "Seaford JV @ Island Trees 9/9/2023"
+  ],
+
+  "Basketball": [
+    "Baldwin Boys vs Port Washington AAA County Championship 2.7.26",
+    "South Side Boys vs Roslyn AA County Championship 2.7.26",
+    "Massapequa Girls vs Baldwin AAA County Championship 2.7.26",
+    "MacArthur Girls vs Garden City AA Championship 2.7.26",
+    "MacArthur Girls vs Manhasset 3.3.26",
+    "Seaford Girls vs Floral Park 2.26.26",
+    "Wantagh Girls vs Plainedge Semis 2.26.28",
+    "Seaford vs Floral Park 2.28.26",
+    "Lynbrook vs Friends Boys Semifinal 2.28.26",
+    "Seaford Boys Basketball vs VSS 2.18.26",
+    "LuHi Invitational 2.7.26 Game 3",
+    "LuHi Invitational 2.7.26 Game 2",
+    "LuHi Invitational 2.7.26 Game 1",
+    "LuHi Favorites 1.24.26",
+    "LuHi vs Eagle Academy 1.24.26",
+    "Seaford V Girls Basketball vs Plainedge 1.22.26",
+    "Seaford Boys Basketball 8 @ Salk 1.6.26",
+    "Seaford Varsity Girls Basketball at MacArthur 12.17.25",
+    "Seaford Boys at MacArthur 12.16.25",
+    "Seaford Boys Basketball @ MacArthur 12.16.25",
+    "Seaford 7 Boys Basketball vs Salk 12.8.25",
+    "Vikings B Basketball vs Lynbrook 12.4.25",
+    "Seaford V Girls Basketball Playoff vs Lynbrook 3.6.25",
+    "Seaford MS Girls 7th vs Berner 2.28.25",
+    "Seaford Boys V Basketball @ Floral Park 2.20.25",
+    "Seaford Girls V Basketball vs Floral Park 2.20.25",
+    "Lynbrook V Girls Basketball at Wantagh 1.28.25",
+    "Seaford Boys Varsity vs North Shore 1.25.25",
+    "Vikings @ Salk - 7th grade basketball",
+    "Vikings vs POB - 7th grade basketball",
+    "MacArthur Boys V @ Bellmore JFK 12.5.24",
+    "Seaford Boys Basketball 7th vs Grand Ave",
+    "SMS 8th grade basketball 11.21.24"
+  ],
+
+  "Baseball": [
+    "Bellmore JFK Baseball vs Hauppauge LIC",
+    "Plainedge vs Kings Park Baseball LIC",
+    "Kennedy Baseball vs Garden City 5.31.26",
+    "Mepham Baseball @ Garden City 5.25.26",
+    "Bellmore JFK Baseball @ Clarke 5.22.26",
+    "Seaford Baseball at Wantagh 5.19.26",
+    "Seaford Baseball vs Wantagh Game 2 5.18.26",
+    "Seaford Baseball vs Wantagh Game 1 5.16.26",
+    "Seaford Baseball Green vs Black Game 2026",
+    "Seaford Baseball vs Wantagh April 2026",
+    "Seaford Baseball vs IT 3.24.26",
+    "Seaford vs Wantagh County Championship Game 3",
+    "Seaford vs Wantagh Baseball Counties Games 1 & 2",
+    "Seaford Baseball 7 vs IT 5.28.25",
+    "JFK Baseball vs MacArthur 4.3.25",
+    "Varsity Baseball Senior Day 4.2.25",
+    "Seaford Baseball Playoffs 2024 vs Mineola",
+    "Seaford Baseball vs GC 4/4/2024",
+    "Seaford Baseball vs NHP 3/30/24",
+    "Seaford Baseball vs CP 3/25/24",
+    "Nassau Class B County Championship Game 2",
+    "Varsity Playoff #2 vs Carle Place 5/22/23",
+    "Varsity @ CSH 5/9/23",
+    "Varsity Baseball Senior Day 5/8/23",
+    "4/25/23 Seaford Varsity @ Locust Valley (Perfect Game)",
+    "4/12/23 Seaford Varsity Baseball @ Carle Place",
+    "4/11/23 Seaford Varsity Baseball vs OB",
+    "4/10/23 Seaford Varsity Baseball @ OB"
+  ],
+
+  "Soccer": [
+    "Seaford G Soccer vs Wantagh",
+    "Seaford Boys Soccer",
+    "Seaford Soccer 9.26.25",
+    "Varsity and JV Girls Soccer"
+  ],
+
+  "Lacrosse": [
+    "Wantagh Boys Lax LIC vs Sayville",
+    "Manhasset Lax LIC vs Smithtown East",
+    "Massapequa B Lax vs Syosset 6.2.26",
+    "Seaford Boys Lacrosse vs South Side 5.28.26",
+    "Seaford Boys Lacrosse Playoff vs Lynbrook 5.21.26",
+    "Manhasset B Lax vs GC 5.1.26",
+    "Wantagh B Lax vs Sachem North 4.9.26",
+    "Seaford B Lax vs MacArthur 4.4.26",
+    "Seaford MS Boys Lacrosse vs Lynbrook 5/15/25",
+    "Seaford B Lacrosse Playoff Game vs Island Trees 2024",
+    "Seaford Girls Lacrosse vs Wantagh 4/5/24",
+    "Seaford JV Boys Lacrosse vs IT 4/5/24",
+    "Seaford Boys Lacrosse vs Bethpage 3/24/24"
+  ],
+
+  "Volleyball": [
+    "St. Frances Volleyball 3.31.26",
+    "MacArthur Girls Volleyball - Senior Night 2025",
+    "Seaford GVB Senior Night 2026"
+  ],
+
+  "Field Hockey": [
+    "Seaford Field Hockey Pink Out 2026",
+    "Seaford G Field Hockey vs Garden City"
+  ],
+
+  "Wrestling": [
+    "Seaford vs Island Trees Wrestling",
+    "Seaford Wrestling Gerbino Night 1.17.26",
+    "Seaford MS Wrestling vs Berner 2.26.25"
+  ],
+
+  "Softball": [
+    "Seaford Softball vs Wantagh 5.26.26",
+    "MacArthur vs Glen Cove Softball",
+    "Seaford Softball/Baseball/Track 5/7/25",
+    "Seaford Softball vs Carey 4/5/24"
+  ],
+
+  "Cheerleading & Flag Football": [
+    "Division Cheer 1.2.25",
+    "Carey Gameday Cheer 11.2.25",
+    "Mepham Wantagh Kennedy Cheer 11.2.25",
+    "Seaford Cheer 11.2.25",
+    "HTB Girls Flag Football 11.1.25",
+    "Bellmore-Merrick Girls Flag vs Syosset 4/10/25",
+    "HTB Flag Football 4/6/24"
+  ],
+
+  "School & Community Events": [
+    "Seaford Homecoming 2026",
+    "Seaford Pep Rally October 2026",
+    "Adelphi Family Day 9.19.26",
+    "Chaminade vs SHP 9.12.26",
+    "Seaford 9.11 Memorial Service 2026",
+    "Seaford 9.11 Committee Patriot Award Dinner 2026",
+    "NFF Allstar Classic 6.17.26",
+    "Seaford Booster Club Dinner 6.5.2026",
+    "Adelphi Commencement 5.21.26",
+    "NFF Awards 5.1.26",
+    "Seaford Challenger Game 3.24.26",
+    "2025 Football Awards Dinner 12.10.25",
+    "Vikings Football Dinner 11.6.25",
+    "Sweet Spot Cafe 10.26.25",
+    "Seaford Sports October 2025",
+    "Vikings Football and Cheer Senior Night",
+    "Football Dinner 10.9.25",
+    "Broncos Seniors 10.4.25",
+    "Seaford Sports 9.29.25",
+    "Vikings Kickoff Dinner 9.3.25",
+    "2025 9/11 Ceremony and Memorial",
+    "2024 9/11 Ceremony and Memorial",
+    "SMS and SHS 6.6.25",
+    "Nassau County Championships 2025",
+    "Seaford CDP Tommy Gallagher Game 3.27.25",
+    "SHSVC Senior Night 10.25.24",
+    "SHS Band Halftime Show 10.25.24",
+    "Salk Media Day Photos",
+    "Seaford Blazers 12u - 7/3/2024",
+    "Seaford Blazers - Spring 2024"
+  ]
+};
+
+const container = document.getElementById("rkm-gallery");
+
+Object.entries(galleries).forEach(([category, events]) => {
+  const details = document.createElement("details");
+  details.className = "gallery-category";
+
+  const summary = document.createElement("summary");
+  summary.textContent = category;
+
+  const count = document.createElement("span");
+  count.className = "gallery-count";
+  count.textContent = `${events.length} ALBUMS`;
+  summary.appendChild(count);
+
+  const list = document.createElement("div");
+  list.className = "gallery-list";
+
+  events.forEach(event => {
+    const link = document.createElement("a");
+    link.href = linktree;
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.textContent = event + " ↗";
+    list.appendChild(link);
+  });
+
+  details.appendChild(summary);
+  details.appendChild(list);
+  container.appendChild(details);
+});
+</script>
 
 <section class="services">
     <div class="section-heading">
